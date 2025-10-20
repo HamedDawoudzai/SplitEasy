@@ -1,5 +1,6 @@
 import { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
+import bcrypt from "bcryptjs";
 import { prisma } from "./db";
 
 export const authOptions: NextAuthOptions = {
@@ -22,6 +23,8 @@ export const authOptions: NextAuthOptions = {
           where: { email: credentials.email },
         });
         if (!user) return null;
+        const ok = await bcrypt.compare(credentials.password, user.password);
+        if (!ok) return null;
         return { id: user.id, email: user.email, name: user.name };
       },
     }),
