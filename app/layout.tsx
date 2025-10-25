@@ -19,7 +19,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={geistSans.variable}>
-      <body className="min-h-full">{children}</body>
+      <body className="min-h-full"><SessionProvider>{children}</SessionProvider></body>
     </html>
   );
 }
