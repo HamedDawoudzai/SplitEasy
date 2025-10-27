@@ -30,7 +30,7 @@ export default function RegisterPage() {
     <div className="min-h-screen flex items-center justify-center px-4">
       <form onSubmit={handleSubmit} className="w-full max-w-sm space-y-4 p-8 bg-white border rounded-xl">
         <h1 className="text-xl font-bold">Create account</h1>
-        {error && <p className="text-red-600 text-sm">{error}</p>}
+        {error && <div className="bg-red-50 border border-red-200 text-red-700 text-sm rounded px-3 py-2">{error}</div>}
         <input type="text" value={name} onChange={(e) => setName(e.target.value)}
           required placeholder="Your name" className="w-full border rounded px-3 py-2 text-sm" />
         <input type="email" value={email} onChange={(e) => setEmail(e.target.value)}
