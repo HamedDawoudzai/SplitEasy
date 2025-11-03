@@ -4,3 +4,5 @@
 ## 2025-10-29 — test auth flow
 
 ## 2025-11-02 — add email uniqueness check
+
+## 2025-11-03 — secure api routes
