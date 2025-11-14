@@ -18,7 +18,7 @@ export default async function GroupDetailPage({ params }: Props) {
     include: { members: { include: { user: true } } },
   });
 
-  if (!group) notFound();
+  if (!group) notFound(); // returns 404
 
   return (
     <div className="space-y-6">
