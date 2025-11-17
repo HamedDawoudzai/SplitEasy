@@ -24,12 +24,12 @@ export default async function GroupsPage() {
       {groups.length === 0 ? (
         <p className="text-gray-500">No groups yet.</p>
       ) : (
-        <div className="grid gap-4">
+        <div className="grid gap-4 sm:grid-cols-2">
           {groups.map((group) => (
             <Link key={group.id} href={`/groups/${group.id}`}
               className="block bg-white border rounded-xl p-5 hover:border-indigo-300">
               <h2 className="font-semibold">{group.name}</h2>
-              <p className="text-sm text-gray-500 mt-1">{group.members.length} member{group.members.length !== 1 ? "s" : ""}</p>
+              <p className="text-sm text-gray-500 mt-1">{group.members.length} members</p>
             </Link>
           ))}
         </div>
