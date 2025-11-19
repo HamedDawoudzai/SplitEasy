@@ -6,3 +6,5 @@
 ## 2025-11-02 — add email uniqueness check
 
 ## 2025-11-03 — secure api routes
+
+## 2025-11-19 — filter groups by user
