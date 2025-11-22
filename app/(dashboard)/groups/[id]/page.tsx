@@ -18,10 +18,10 @@ export default async function GroupDetailPage({ params }: Props) {
     include: { members: { include: { user: true } } },
   });
 
-  if (!group) notFound(); // returns 404
+  if (!group) notFound();
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <h1 className="text-2xl font-bold">{group.name}</h1>
       {group.description && <p className="text-gray-500">{group.description}</p>}
       <div>
