@@ -14,6 +14,8 @@ model User {
   password      String
   createdAt     DateTime      @default(now())
   memberships   GroupMember[]
+  paidExpenses  Expense[]     @relation("PaidBy")
+  expenseSplits ExpenseSplit[]
   createdGroups Group[]       @relation("CreatedBy")
 }
 
@@ -25,6 +27,7 @@ model Group {
   createdById String
   createdBy   User          @relation("CreatedBy", fields: [createdById], references: [id])
   members     GroupMember[]
+  expenses    Expense[]
 }
 
 model GroupMember {
@@ -36,4 +39,26 @@ model GroupMember {
   group    Group    @relation(fields: [groupId], references: [id])
 
   @@unique([userId, groupId])
+}
+
+model Expense {
+  id          String         @id @default(cuid())
+  description String
+  amount      Float
+  groupId     String
+  paidById    String
+  createdAt   DateTime       @default(now())
+  group       Group          @relation(fields: [groupId], references: [id])
+  paidBy      User           @relation("PaidBy", fields: [paidById], references: [id])
+  splits      ExpenseSplit[]
+}
+
+model ExpenseSplit {
+  id        String  @id @default(cuid())
+  expenseId String
+  userId    String
+  amount    Float
+  settled   Boolean @default(false)
+  expense   Expense @relation(fields: [expenseId], references: [id], onDelete: Cascade)
+  user      User    @relation(fields: [userId], references: [id])
 }
