@@ -10,3 +10,5 @@
 ## 2025-11-19 — filter groups by user
 
 ## 2025-11-24 — fix group member query
+
+## 2025-12-10 — add expense date display
