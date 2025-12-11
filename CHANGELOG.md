@@ -12,3 +12,5 @@
 ## 2025-11-24 — fix group member query
 
 ## 2025-12-10 — add expense date display
+
+## 2025-12-11 — calculate per-person amounts
