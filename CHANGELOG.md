@@ -14,3 +14,5 @@
 ## 2025-12-10 — add expense date display
 
 ## 2025-12-11 — calculate per-person amounts
+
+## 2025-12-12 — build expense detail view
