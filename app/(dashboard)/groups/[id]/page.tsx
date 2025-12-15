@@ -22,7 +22,7 @@ export default async function GroupDetailPage({ params }: Props) {
       members: { include: { user: true } },
       expenses: {
         include: { paidBy: true, splits: { include: { user: true } } },
-        orderBy: { createdAt: "desc" },
+        orderBy: { createdAt: "desc" }, // newest first
       },
     },
   });
