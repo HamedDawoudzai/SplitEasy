@@ -34,7 +34,7 @@ export function AddExpenseForm({ groupId, members }: Props) {
       <div>
         <label className="block text-xs font-medium text-gray-700 mb-1">Amount ($)</label>
         <input type="number" value={amount} onChange={(e) => setAmount(e.target.value)}
-          required min="0.01" step="0.01"
+          required min="0.01" title="Amount must be greater than zero" step="0.01"
           className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm" placeholder="0.00" />
       </div>
       <p className="text-xs text-gray-400">Split equally among {members.length} members</p>
