@@ -16,3 +16,5 @@
 ## 2025-12-11 — calculate per-person amounts
 
 ## 2025-12-12 — build expense detail view
+
+## 2025-12-18 — fix float precision in splits
