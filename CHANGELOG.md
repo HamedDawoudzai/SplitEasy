@@ -18,3 +18,5 @@
 ## 2025-12-12 — build expense detail view
 
 ## 2025-12-18 — fix float precision in splits
+
+## 2025-12-19 — add expense creation confirmation
