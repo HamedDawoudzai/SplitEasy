@@ -17,3 +17,29 @@ export function calculateBalances(
   }
   return balances;
 }
+
+export function simplifyDebts(balances: Record<string, number>): Transaction[] {
+  const creditors = Object.entries(balances)
+    .filter(([, v]) => v > 0)
+    .sort((a, b) => b[1] - a[1])
+    .map(([k, v]) => [k, v] as [string, number]);
+  const debtors = Object.entries(balances)
+    .filter(([, v]) => v < 0)
+    .sort((a, b) => a[1] - b[1])
+    .map(([k, v]) => [k, v] as [string, number]);
+
+  const transactions: Transaction[] = [];
+  let i = 0, j = 0;
+
+  while (i < debtors.length && j < creditors.length) {
+    const [debtor, debt] = debtors[i];
+    const [creditor, credit] = creditors[j];
+    const amount = Math.min(Math.abs(debt), credit);
+    transactions.push({ from: debtor, to: creditor, amount: +amount.toFixed(2) });
+    debtors[i][1] += amount;
+    creditors[j][1] -= amount;
+    if (debtors[i][1] >= 0) i++;
+    if (creditors[j][1] <= 0) j++;
+  }
+  return transactions;
+}
