@@ -22,3 +22,5 @@
 ## 2025-12-19 — add expense creation confirmation
 
 ## 2025-12-24 — show net balances per user
+
+## 2025-12-26 — add settle up button
