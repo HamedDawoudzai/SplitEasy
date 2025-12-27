@@ -24,3 +24,5 @@
 ## 2025-12-24 — show net balances per user
 
 ## 2025-12-26 — add settle up button
+
+## 2025-12-27 — create settlement api route
