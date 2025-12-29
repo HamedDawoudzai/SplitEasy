@@ -26,3 +26,5 @@
 ## 2025-12-26 — add settle up button
 
 ## 2025-12-27 — create settlement api route
+
+## 2025-12-29 — add settlement history
