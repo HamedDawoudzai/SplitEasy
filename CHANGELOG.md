@@ -28,3 +28,5 @@
 ## 2025-12-27 — create settlement api route
 
 ## 2025-12-29 — add settlement history
+
+## 2025-12-30 — calculate minimum transactions
