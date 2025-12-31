@@ -30,3 +30,5 @@
 ## 2025-12-29 — add settlement history
 
 ## 2025-12-30 — calculate minimum transactions
+
+## 2025-12-31 — show who owes who
