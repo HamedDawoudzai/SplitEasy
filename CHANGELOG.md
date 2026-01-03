@@ -32,3 +32,5 @@
 ## 2025-12-30 — calculate minimum transactions
 
 ## 2025-12-31 — show who owes who
+
+## 2026-01-03 — handle partial settlements
