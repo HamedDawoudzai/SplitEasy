@@ -34,3 +34,5 @@
 ## 2025-12-31 — show who owes who
 
 ## 2026-01-03 — handle partial settlements
+
+## 2026-01-05 — display settled vs unsettled
