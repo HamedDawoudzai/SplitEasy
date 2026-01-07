@@ -12,7 +12,7 @@ export default async function DashboardPage() {
         Welcome, {session.user.name?.split(" ")[0]}
       </h1>
       <Link href="/groups" className="text-indigo-600 hover:underline text-sm">
-        View your groups →
+        View all your groups →
       </Link>
     </div>
   );
