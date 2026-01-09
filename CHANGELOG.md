@@ -36,3 +36,5 @@
 ## 2026-01-03 — handle partial settlements
 
 ## 2026-01-05 — display settled vs unsettled
+
+## 2026-01-09 — add balance refresh on settle
