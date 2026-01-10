@@ -38,3 +38,5 @@
 ## 2026-01-05 — display settled vs unsettled
 
 ## 2026-01-09 — add balance refresh on settle
+
+## 2026-01-10 — test edge cases in debt algorithm
