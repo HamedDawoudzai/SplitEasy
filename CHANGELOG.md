@@ -40,3 +40,5 @@
 ## 2026-01-09 — add balance refresh on settle
 
 ## 2026-01-10 — test edge cases in debt algorithm
+
+## 2026-01-12 — handle single member group edge case
