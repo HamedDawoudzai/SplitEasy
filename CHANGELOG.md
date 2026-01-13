@@ -42,3 +42,5 @@
 ## 2026-01-10 — test edge cases in debt algorithm
 
 ## 2026-01-12 — handle single member group edge case
+
+## 2026-01-13 — improve settlement ux
