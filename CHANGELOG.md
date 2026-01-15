@@ -44,3 +44,5 @@
 ## 2026-01-12 — handle single member group edge case
 
 ## 2026-01-13 — improve settlement ux
+
+## 2026-01-15 — improve mobile responsiveness
