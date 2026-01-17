@@ -46,3 +46,5 @@
 ## 2026-01-13 — improve settlement ux
 
 ## 2026-01-15 — improve mobile responsiveness
+
+## 2026-01-17 — add loading skeleton components
