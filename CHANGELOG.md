@@ -48,3 +48,5 @@
 ## 2026-01-15 — improve mobile responsiveness
 
 ## 2026-01-17 — add loading skeleton components
+
+## 2026-01-19 — implement toast notifications
