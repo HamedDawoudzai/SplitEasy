@@ -50,3 +50,5 @@
 ## 2026-01-17 — add loading skeleton components
 
 ## 2026-01-19 — implement toast notifications
+
+## 2026-01-20 — add empty state illustrations
