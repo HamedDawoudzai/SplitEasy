@@ -52,3 +52,5 @@
 ## 2026-01-19 — implement toast notifications
 
 ## 2026-01-20 — add empty state illustrations
+
+## 2026-01-21 — improve error messages
