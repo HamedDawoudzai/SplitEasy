@@ -54,3 +54,5 @@
 ## 2026-01-20 — add empty state illustrations
 
 ## 2026-01-21 — improve error messages
+
+## 2026-01-22 — fix navbar active state
