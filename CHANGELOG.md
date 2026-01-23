@@ -56,3 +56,5 @@
 ## 2026-01-21 — improve error messages
 
 ## 2026-01-22 — fix navbar active state
+
+## 2026-01-23 — add keyboard navigation support
