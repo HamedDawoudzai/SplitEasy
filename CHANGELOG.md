@@ -58,3 +58,5 @@
 ## 2026-01-22 — fix navbar active state
 
 ## 2026-01-23 — add keyboard navigation support
+
+## 2026-01-24 — improve form accessibility
