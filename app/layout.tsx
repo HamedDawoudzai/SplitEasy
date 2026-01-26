@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import "./globals.css";
+import { Providers } from "./providers";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -8,8 +9,8 @@ const geistSans = Geist({
 });
 
 export const metadata: Metadata = {
-  title: "SplitEasy",
-  description: "Split expenses with friends",
+  title: "SplitEasy — Split expenses effortlessly",
+  description: "Track and split group expenses with ease",
 };
 
 export default function RootLayout({
@@ -18,8 +19,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={geistSans.variable}>
-      <body className="min-h-full"><SessionProvider>{children}</SessionProvider></body>
+    <html lang="en" className={`${geistSans.variable} h-full antialiased`}>
+      <body className="min-h-full bg-gray-50 text-gray-900">
+        <Providers>{children}</Providers>
+      </body>
     </html>
   );
 }
