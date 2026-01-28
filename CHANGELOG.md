@@ -62,3 +62,5 @@
 ## 2026-01-24 — improve form accessibility
 
 ## 2026-01-27 — optimize database queries
+
+## 2026-01-28 — show recent transactions on dashboard
