@@ -66,3 +66,5 @@
 ## 2026-01-28 — show recent transactions on dashboard
 
 ## 2026-01-29 — refactor balance calculation utils
+
+## 2026-01-29 — add types for shared interfaces
