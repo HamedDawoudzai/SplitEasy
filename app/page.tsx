@@ -53,7 +53,7 @@ export default function LandingPage() {
             },
             {
               title: "Add expenses",
-              desc: "Log who paid and split the cost equally or custom",
+              desc: "Log who paid and split the cost equally between chosen members",
             },
             {
               title: "Settle up",

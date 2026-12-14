@@ -36,11 +36,14 @@ model GroupMember {
   groupId  String
   joinedAt DateTime @default(now())
   user     User     @relation(fields: [userId], references: [id])
-  group    Group    @relation(fields: [groupId], references: [id])
+  group    Group    @relation(fields: [groupId], references: [id], onDelete: Cascade)
 
   @@unique([userId, groupId])
 }
 
+// Monetary amounts are stored as Float dollars. All application arithmetic
+// converts them to integer cents (lib/money.ts); migrating storage to integer
+// minor units is ROADMAP.md Milestone 1.
 model Expense {
   id          String         @id @default(cuid())
   description String
@@ -48,7 +51,7 @@ model Expense {
   groupId     String
   paidById    String
   createdAt   DateTime       @default(now())
-  group       Group          @relation(fields: [groupId], references: [id])
+  group       Group          @relation(fields: [groupId], references: [id], onDelete: Cascade)
   paidBy      User           @relation("PaidBy", fields: [paidById], references: [id])
   splits      ExpenseSplit[]
 }

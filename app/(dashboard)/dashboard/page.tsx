@@ -1,7 +1,8 @@
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db";
-import { calculateBalances } from "@/lib/balance";
+import { calculateBalances, calculateBalancesCents } from "@/lib/balance";
+import { fromCents } from "@/lib/money";
 import { formatCurrency } from "@/lib/utils";
 import Link from "next/link";
 
@@ -18,18 +19,21 @@ export default async function DashboardPage() {
       },
     },
     orderBy: { createdAt: "desc" },
-    take: 5,
   });
 
-  let totalOwed = 0;
-  let totalOwe = 0;
+  // Totals cover every group the user belongs to; only the list below is
+  // limited to the five most recent groups.
+  let totalOwedCents = 0;
+  let totalOweCents = 0;
 
   for (const group of groups) {
-    const balances = calculateBalances(group.expenses);
-    const myBalance = balances[session.user.id] ?? 0;
-    if (myBalance > 0) totalOwed += myBalance;
-    if (myBalance < 0) totalOwe += Math.abs(myBalance);
+    const myBalance = calculateBalancesCents(group.expenses)[session.user.id] ?? 0;
+    if (myBalance > 0) totalOwedCents += myBalance;
+    if (myBalance < 0) totalOweCents -= myBalance;
   }
+  const totalOwed = fromCents(totalOwedCents);
+  const totalOwe = fromCents(totalOweCents);
+  const recentGroups = groups.slice(0, 5);
 
   return (
     <div className="space-y-8">
@@ -37,7 +41,7 @@ export default async function DashboardPage() {
         <h1 className="text-2xl font-bold text-gray-900">
           Welcome back, {session.user.name?.split(" ")[0]}
         </h1>
-        <p className="text-gray-500 mt-1">Here's your expense overview</p>
+        <p className="text-gray-500 mt-1">Here&apos;s your expense overview</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -70,7 +74,7 @@ export default async function DashboardPage() {
           </Link>
         </div>
 
-        {groups.length === 0 ? (
+        {recentGroups.length === 0 ? (
           <div className="bg-white rounded-xl border p-8 text-center">
             <p className="text-gray-500 mb-4">No groups yet</p>
             <Link
@@ -82,7 +86,7 @@ export default async function DashboardPage() {
           </div>
         ) : (
           <div className="grid gap-3">
-            {groups.map((group) => {
+            {recentGroups.map((group) => {
               const balances = calculateBalances(group.expenses);
               const myBalance = balances[session.user.id] ?? 0;
               return (

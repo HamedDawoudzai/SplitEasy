@@ -17,11 +17,22 @@ export function AddExpenseForm({ groupId, members }: Props) {
   const router = useRouter();
   const [description, setDescription] = useState("");
   const [amount, setAmount] = useState("");
+  const [participants, setParticipants] = useState<string[]>(() => members.map((m) => m.id));
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
+  function toggleParticipant(id: string) {
+    setParticipants((current) =>
+      current.includes(id) ? current.filter((p) => p !== id) : [...current, id]
+    );
+  }
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (participants.length === 0) {
+      setError("Select at least one participant");
+      return;
+    }
     setLoading(true);
     setError("");
 
@@ -31,6 +42,8 @@ export function AddExpenseForm({ groupId, members }: Props) {
       body: JSON.stringify({
         description,
         amount: parseFloat(amount),
+        // Preserve member order so leftover cents are assigned deterministically.
+        splitWith: members.map((m) => m.id).filter((id) => participants.includes(id)),
       }),
     });
 
@@ -44,6 +57,7 @@ export function AddExpenseForm({ groupId, members }: Props) {
 
     setDescription("");
     setAmount("");
+    setParticipants(members.map((m) => m.id));
     router.refresh();
   }
 
@@ -83,9 +97,27 @@ export function AddExpenseForm({ groupId, members }: Props) {
         />
       </div>
 
-      <p className="text-xs text-gray-400">
-        Split equally among {members.length} members
-      </p>
+      <fieldset>
+        <legend className="block text-xs font-medium text-gray-700 mb-1">
+          Split equally between
+        </legend>
+        <div className="space-y-1">
+          {members.map((m) => (
+            <label key={m.id} className="flex items-center gap-2 text-sm text-gray-700">
+              <input
+                type="checkbox"
+                checked={participants.includes(m.id)}
+                onChange={() => toggleParticipant(m.id)}
+                className="rounded border-gray-300"
+              />
+              {m.name}
+            </label>
+          ))}
+        </div>
+        <p className="text-xs text-gray-400 mt-1">
+          {participants.length} of {members.length} members selected
+        </p>
+      </fieldset>
 
       <button
         type="submit"

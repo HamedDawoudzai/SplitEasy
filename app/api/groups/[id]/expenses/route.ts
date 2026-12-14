@@ -3,11 +3,16 @@ import { getServerSession } from "next-auth";
 import { z } from "zod";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/db";
+import { MAX_EXPENSE_CENTS, allocateEvenly, fromCents, hasAtMostTwoDecimals, toCents } from "@/lib/money";
 
 const createExpenseSchema = z.object({
-  description: z.string().min(1),
-  amount: z.number().positive(),
-  splitWith: z.array(z.string()).optional(),
+  description: z.string().trim().min(1).max(200),
+  amount: z
+    .number()
+    .positive()
+    .refine(hasAtMostTwoDecimals, "Amount can have at most two decimal places")
+    .refine((a) => toCents(a) <= MAX_EXPENSE_CENTS, "Amount is too large"),
+  splitWith: z.array(z.string().min(1)).min(1, "Select at least one participant").optional(),
 });
 
 export async function POST(
@@ -31,21 +36,33 @@ export async function POST(
     const members = await prisma.groupMember.findMany({
       where: { groupId },
       select: { userId: true },
+      orderBy: { joinedAt: "asc" },
     });
+    const memberIds = new Set(members.map((m) => m.userId));
 
-    const splitUserIds = splitWith ?? members.map((m) => m.userId);
-    const splitAmount = +(amount / splitUserIds.length).toFixed(2);
+    const splitUserIds = splitWith ? [...new Set(splitWith)] : members.map((m) => m.userId);
+    if (splitUserIds.some((userId) => !memberIds.has(userId))) {
+      return NextResponse.json(
+        { error: "Expenses can only be split between group members" },
+        { status: 400 }
+      );
+    }
+
+    // Integer-cent allocation: shares differ by at most one cent and always
+    // add up to the expense total.
+    const amountCents = toCents(amount);
+    const shares = allocateEvenly(amountCents, splitUserIds.length);
 
     const expense = await prisma.expense.create({
       data: {
         description,
-        amount,
+        amount: fromCents(amountCents),
         groupId,
         paidById: session.user.id,
         splits: {
-          create: splitUserIds.map((userId) => ({
+          create: splitUserIds.map((userId, i) => ({
             userId,
-            amount: splitAmount,
+            amount: fromCents(shares[i]),
           })),
         },
       },
@@ -57,6 +74,9 @@ export async function POST(
 
     return NextResponse.json(expense, { status: 201 });
   } catch (error) {
+    if (error instanceof SyntaxError) {
+      return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
+    }
     if (error instanceof z.ZodError) {
       return NextResponse.json({ error: error.issues[0].message }, { status: 400 });
     }
